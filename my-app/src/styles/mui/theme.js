@@ -1,41 +1,113 @@
-const { createTheme } = require("@mui/material");
+const { createTheme, responsiveFontSizes } = require("@mui/material/styles");
 
+const backgroundColour = "#F3F8F2";
+const primaryColour = "#FCB07E";
+const textColour = "#242423";
+const secondaryColour = "#8B95C9";
+const highlightColour = "#EC058E";
 
-const backgroundcolour = "#000000ff";
-const primaryColour = "#344666";
-const textcolour = "#898D49";
-const secondarycolour = "#8D495B";
-const highlightcolour = "#498D6D";
+// Dark Theme Colour Variables
+const backgroundColourDark = "#242423";
+const primaryColourDark = "#83502eff";
+const textColourDark = "#F3F8F2";
+const secondaryColourDark = "#3c4469ff";
+const highlightColourDark = "#EC058E";
 
-let theme = createTheme({
-    palette: {
-        mode: "light",
-        background: { default: backgroundcolour },
-        primary: { main: primaryColour },
-        secondary: { main: secondarycolour },
-        tertiary: { main: highlightcolour },
-        icon: { main: textcolour },
-    }
-})
+// Theme
+let lightTheme = createTheme({
+  palette: {
+    mode: "light",
+    background: {
+      default: backgroundColour,
+      paper: backgroundColour
+    },
+    primary: {
+      main: primaryColour,
+    },
+    secondary: {
+      main: secondaryColour,
+    },
+    tertiary: {
+      main: highlightColour,
+    },
+    icon: {
+      main: textColour,
+    },
+    error: {
+      main: "#D80027",
+    },
+  },
+  typography: {
+    h1: {
+      fontFamily: 'Montserrat',
+    },
+    fontFamily: 'Montserrat',
+    body1: {
+      fontFamily: 'Raleway',
+    },
+    body2: {
+      fontFamily: 'Raleway',
+    },
+    subtitle1: {
+      fontFamily: 'Raleway',
+    },
+    subtitle2: {
+      fontFamily: 'Raleway',
+    },
+    button: {
+      fontWeight: 500,
+    },
+  },
+});
 
-const backgroundcolourdark = "#000000ff";
-const primaryColourdark = "#030d1dff";
-const textcolourdark = "#898D49";
-const secondarycolourdark = "#280e15ff";
-const highlightcolourdark = "#254335ff";
+// Dark Theme
+let darkTheme = createTheme({
+  palette: {
+    mode: "dark",
+    background: {
+      default: backgroundColourDark,
+    },
+    primary: {
+      main: primaryColourDark,
+      
+    },
+    secondary: {
+      main: secondaryColourDark,
+    },
+    tertiary: {
+      main: highlightColourDark,
+    },
+    icon: {
+      main: textColourDark,
+    },
+    error: {
+      main: "#D80027",
+    },
+  },
+  typography: {
+    h1: {
+      fontFamily: 'Montserrat',
+    },
+    fontFamily: 'Montserrat',
+    body1: {
+      fontFamily: 'Raleway',
+    },
+    body2: {
+      fontFamily: 'Raleway',
+    },
+    subtitle1: {
+      fontFamily: 'Raleway',
+    },
+    subtitle2: {
+      fontFamily: 'Raleway',
+    },
+    button: {
+      fontWeight: 500,
+    },
+  },
+});
 
-let darktheme = createTheme({
-    palette: {
-        mode: "dark",
-        background: { default: backgroundcolourdark },
-        primary: { main: primaryColourdark },
-        secondary: { main: secondarycolourdark },
-        tertiary: { main: highlightcolourdark },
-        icon: { main: textcolourdark },
-    }
-})
+lightTheme = responsiveFontSizes(lightTheme);
+darkTheme = responsiveFontSizes(darkTheme);
 
-
-
-
-export { theme, darktheme };
+export { lightTheme, darkTheme };
